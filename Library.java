@@ -1,7 +1,4 @@
-
 import java.util.ArrayList;
-
-import javax.management.Query;
 
 public class Library
 {
@@ -91,28 +88,24 @@ public class Library
     
     public void deleteBookByTitle(String title)
     {
-    	    if (title == null || title.isBlank()) 
-    	    {
-    	        IO.println("Book Title cannot be blank");
-    	        return;
-    	    }
+        boolean found = false;
 
-    	    boolean found = false;
+        for(Book b : books)
+        {
+            if(b.getTitle().equalsIgnoreCase(title))
+            {
+                 books.remove(b);
 
-    	    for (Book b : books)
-    	    {
-    	    	
-    	        if (b.getTitle().equals(title.trim())) 
-    	        {
-    	            books.remove(b);
-    	            IO.println("Book deleted successfully.");
-    	            found = true;
-    	            break;
-    	        }
-    	    }
-    	    
-    	    if (!found) 
-    	    {
-    	        IO.println("Book with title " + title + " not found.");
-    	    }
-    	}  
+                IO.println("Book deleted successfully.");
+
+                found = true;
+                break;
+            }
+        }
+
+        if(found == false)
+        {
+            IO.println("Book with title " + title + " not found.");
+        }
+    }
+}
